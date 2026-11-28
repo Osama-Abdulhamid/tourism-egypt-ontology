@@ -1,15 +1,129 @@
 <?xml version="1.0"?>
-<rdf:RDF xmlns="http://www.semanticweb.org/osama/ontologies/2026/10/untitled-ontology-2/"
-     xml:base="http://www.semanticweb.org/osama/ontologies/2026/10/untitled-ontology-2/"
-     xmlns:owl="http://www.w3.org/2002/07/owl#"
+<rdf:RDF xmlns="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#"
+     xml:base="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt"
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+
     <owl:Ontology rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt"/>
+
+    <!-- =====================================================
+         PART 1 (Ziad): Classes + Disjoint
+         ===================================================== -->
+
+    <owl:Class rdf:about="#Place"/>
+    <owl:Class rdf:about="#Landmark"><rdfs:subClassOf rdf:resource="#Place"/></owl:Class>
+    <owl:Class rdf:about="#City"><rdfs:subClassOf rdf:resource="#Place"/></owl:Class>
+    <owl:Class rdf:about="#Governorate"><rdfs:subClassOf rdf:resource="#Place"/></owl:Class>
+    <owl:Class rdf:about="#Hotel"><rdfs:subClassOf rdf:resource="#Place"/></owl:Class>
+
+    <owl:Class rdf:about="#HistoricLandmark"><rdfs:subClassOf rdf:resource="#Landmark"/></owl:Class>
+    <owl:Class rdf:about="#ModernLandmark"><rdfs:subClassOf rdf:resource="#Landmark"/></owl:Class>
+
+    <owl:Class rdf:about="#Temple"><rdfs:subClassOf rdf:resource="#HistoricLandmark"/></owl:Class>
+    <owl:Class rdf:about="#Pyramid"><rdfs:subClassOf rdf:resource="#HistoricLandmark"/></owl:Class>
+    <owl:Class rdf:about="#Citadel"><rdfs:subClassOf rdf:resource="#HistoricLandmark"/></owl:Class>
+
+    <owl:Class rdf:about="#Museum"><rdfs:subClassOf rdf:resource="#ModernLandmark"/></owl:Class>
+    <owl:Class rdf:about="#Library"><rdfs:subClassOf rdf:resource="#ModernLandmark"/></owl:Class>
+
+    <owl:Class rdf:about="#Person"/>
+    <owl:Class rdf:about="#Tourist"><rdfs:subClassOf rdf:resource="#Person"/></owl:Class>
+    <owl:Class rdf:about="#TourGuide"><rdfs:subClassOf rdf:resource="#Person"/></owl:Class>
+
+    <owl:Class rdf:about="#Tour"/>
+    <owl:Class rdf:about="#TourOperator"/>
+
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="#Place"/>
+            <rdf:Description rdf:about="#Person"/>
+            <rdf:Description rdf:about="#Tour"/>
+            <rdf:Description rdf:about="#TourOperator"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="#Landmark"/>
+            <rdf:Description rdf:about="#City"/>
+            <rdf:Description rdf:about="#Governorate"/>
+            <rdf:Description rdf:about="#Hotel"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="#Tourist"/>
+            <rdf:Description rdf:about="#TourGuide"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+
+    <!-- =====================================================
+         PART 2 (Ahmed): Object properties + Characteristics
+         ===================================================== -->
+
+    <!-- locatedIn : Transitive -->
+    <owl:ObjectProperty rdf:about="#locatedIn">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="#Place"/>
+        <rdfs:range rdf:resource="#Place"/>
+    </owl:ObjectProperty>
+
+    <!-- isInCity : Functional, sub-property of locatedIn -->
+    <owl:ObjectProperty rdf:about="#isInCity">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:subPropertyOf rdf:resource="#locatedIn"/>
+        <rdfs:domain rdf:resource="#Place"/>
+        <rdfs:range rdf:resource="#City"/>
+    </owl:ObjectProperty>
+
+    <!-- isInGovernorate : Functional, sub-property of locatedIn -->
+    <owl:ObjectProperty rdf:about="#isInGovernorate">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:subPropertyOf rdf:resource="#locatedIn"/>
+        <rdfs:domain rdf:resource="#City"/>
+        <rdfs:range rdf:resource="#Governorate"/>
+    </owl:ObjectProperty>
+
+    <!-- nearTo : Symmetric -->
+    <owl:ObjectProperty rdf:about="#nearTo">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdfs:domain rdf:resource="#Landmark"/>
+        <rdfs:range rdf:resource="#Landmark"/>
+    </owl:ObjectProperty>
+
+    <!-- visits / visitedBy : inverse pair -->
+    <owl:ObjectProperty rdf:about="#visits">
+        <owl:inverseOf rdf:resource="#visitedBy"/>
+        <rdfs:domain rdf:resource="#Tour"/>
+        <rdfs:range rdf:resource="#Landmark"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#visitedBy">
+        <rdfs:domain rdf:resource="#Landmark"/>
+        <rdfs:range rdf:resource="#Tour"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#operatedBy">
+        <rdfs:domain rdf:resource="#Tour"/>
+        <rdfs:range rdf:resource="#TourOperator"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#guidedBy">
+        <rdfs:domain rdf:resource="#Tour"/>
+        <rdfs:range rdf:resource="#TourGuide"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#booksTour">
+        <rdfs:domain rdf:resource="#Tourist"/>
+        <rdfs:range rdf:resource="#Tour"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#staysAt">
+        <rdfs:domain rdf:resource="#Tourist"/>
+        <rdfs:range rdf:resource="#Hotel"/>
+    </owl:ObjectProperty>
 </rdf:RDF>
-
-
-
-<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
-
