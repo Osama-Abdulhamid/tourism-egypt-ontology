@@ -1,129 +1,883 @@
 <?xml version="1.0"?>
 <rdf:RDF xmlns="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#"
      xml:base="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt"
-     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
      xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
-
     <owl:Ontology rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt"/>
+    
 
-    <!-- =====================================================
-         PART 1 (Ziad): Classes + Disjoint
-         ===================================================== -->
 
-    <owl:Class rdf:about="#Place"/>
-    <owl:Class rdf:about="#Landmark"><rdfs:subClassOf rdf:resource="#Place"/></owl:Class>
-    <owl:Class rdf:about="#City"><rdfs:subClassOf rdf:resource="#Place"/></owl:Class>
-    <owl:Class rdf:about="#Governorate"><rdfs:subClassOf rdf:resource="#Place"/></owl:Class>
-    <owl:Class rdf:about="#Hotel"><rdfs:subClassOf rdf:resource="#Place"/></owl:Class>
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
 
-    <owl:Class rdf:about="#HistoricLandmark"><rdfs:subClassOf rdf:resource="#Landmark"/></owl:Class>
-    <owl:Class rdf:about="#ModernLandmark"><rdfs:subClassOf rdf:resource="#Landmark"/></owl:Class>
+    
 
-    <owl:Class rdf:about="#Temple"><rdfs:subClassOf rdf:resource="#HistoricLandmark"/></owl:Class>
-    <owl:Class rdf:about="#Pyramid"><rdfs:subClassOf rdf:resource="#HistoricLandmark"/></owl:Class>
-    <owl:Class rdf:about="#Citadel"><rdfs:subClassOf rdf:resource="#HistoricLandmark"/></owl:Class>
 
-    <owl:Class rdf:about="#Museum"><rdfs:subClassOf rdf:resource="#ModernLandmark"/></owl:Class>
-    <owl:Class rdf:about="#Library"><rdfs:subClassOf rdf:resource="#ModernLandmark"/></owl:Class>
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#booksTour -->
 
-    <owl:Class rdf:about="#Person"/>
-    <owl:Class rdf:about="#Tourist"><rdfs:subClassOf rdf:resource="#Person"/></owl:Class>
-    <owl:Class rdf:about="#TourGuide"><rdfs:subClassOf rdf:resource="#Person"/></owl:Class>
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#booksTour">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour"/>
+    </owl:ObjectProperty>
+    
 
-    <owl:Class rdf:about="#Tour"/>
-    <owl:Class rdf:about="#TourOperator"/>
 
-    <owl:AllDisjointClasses>
-        <owl:members rdf:parseType="Collection">
-            <rdf:Description rdf:about="#Place"/>
-            <rdf:Description rdf:about="#Person"/>
-            <rdf:Description rdf:about="#Tour"/>
-            <rdf:Description rdf:about="#TourOperator"/>
-        </owl:members>
-    </owl:AllDisjointClasses>
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#guidedBy -->
 
-    <owl:AllDisjointClasses>
-        <owl:members rdf:parseType="Collection">
-            <rdf:Description rdf:about="#Landmark"/>
-            <rdf:Description rdf:about="#City"/>
-            <rdf:Description rdf:about="#Governorate"/>
-            <rdf:Description rdf:about="#Hotel"/>
-        </owl:members>
-    </owl:AllDisjointClasses>
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#guidedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#TourGuide"/>
+    </owl:ObjectProperty>
+    
 
-    <owl:AllDisjointClasses>
-        <owl:members rdf:parseType="Collection">
-            <rdf:Description rdf:about="#Tourist"/>
-            <rdf:Description rdf:about="#TourGuide"/>
-        </owl:members>
-    </owl:AllDisjointClasses>
 
-    <!-- =====================================================
-         PART 2 (Ahmed): Object properties + Characteristics
-         ===================================================== -->
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#isInCity -->
 
-    <!-- locatedIn : Transitive -->
-    <owl:ObjectProperty rdf:about="#locatedIn">
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#isInCity">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#locatedIn"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Place"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#City"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#isInGovernorate -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#isInGovernorate">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#locatedIn"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#City"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Governorate"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#locatedIn -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#locatedIn">
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
-        <rdfs:domain rdf:resource="#Place"/>
-        <rdfs:range rdf:resource="#Place"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Place"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Place"/>
     </owl:ObjectProperty>
+    
 
-    <!-- isInCity : Functional, sub-property of locatedIn -->
-    <owl:ObjectProperty rdf:about="#isInCity">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:subPropertyOf rdf:resource="#locatedIn"/>
-        <rdfs:domain rdf:resource="#Place"/>
-        <rdfs:range rdf:resource="#City"/>
-    </owl:ObjectProperty>
 
-    <!-- isInGovernorate : Functional, sub-property of locatedIn -->
-    <owl:ObjectProperty rdf:about="#isInGovernorate">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:subPropertyOf rdf:resource="#locatedIn"/>
-        <rdfs:domain rdf:resource="#City"/>
-        <rdfs:range rdf:resource="#Governorate"/>
-    </owl:ObjectProperty>
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#nearTo -->
 
-    <!-- nearTo : Symmetric -->
-    <owl:ObjectProperty rdf:about="#nearTo">
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#nearTo">
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
-        <rdfs:domain rdf:resource="#Landmark"/>
-        <rdfs:range rdf:resource="#Landmark"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark"/>
     </owl:ObjectProperty>
+    
 
-    <!-- visits / visitedBy : inverse pair -->
-    <owl:ObjectProperty rdf:about="#visits">
-        <owl:inverseOf rdf:resource="#visitedBy"/>
-        <rdfs:domain rdf:resource="#Tour"/>
-        <rdfs:range rdf:resource="#Landmark"/>
-    </owl:ObjectProperty>
 
-    <owl:ObjectProperty rdf:about="#visitedBy">
-        <rdfs:domain rdf:resource="#Landmark"/>
-        <rdfs:range rdf:resource="#Tour"/>
-    </owl:ObjectProperty>
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#operatedBy -->
 
-    <owl:ObjectProperty rdf:about="#operatedBy">
-        <rdfs:domain rdf:resource="#Tour"/>
-        <rdfs:range rdf:resource="#TourOperator"/>
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#operatedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#TourOperator"/>
     </owl:ObjectProperty>
+    
 
-    <owl:ObjectProperty rdf:about="#guidedBy">
-        <rdfs:domain rdf:resource="#Tour"/>
-        <rdfs:range rdf:resource="#TourGuide"/>
-    </owl:ObjectProperty>
 
-    <owl:ObjectProperty rdf:about="#booksTour">
-        <rdfs:domain rdf:resource="#Tourist"/>
-        <rdfs:range rdf:resource="#Tour"/>
-    </owl:ObjectProperty>
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#staysAt -->
 
-    <owl:ObjectProperty rdf:about="#staysAt">
-        <rdfs:domain rdf:resource="#Tourist"/>
-        <rdfs:range rdf:resource="#Hotel"/>
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#staysAt">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Hotel"/>
     </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#visitedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#visitedBy">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#visits"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#visits -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#visits">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#age -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#age">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#areaKm2 -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#areaKm2">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Governorate"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#builtYear -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#builtYear">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#durationHours -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#durationHours">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#isUNESCOSite -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#isUNESCOSite">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#nationality -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#nationality">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#openingHour -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#openingHour">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#population -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#population">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#City"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#pricePerNightEGP -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#pricePerNightEGP">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Hotel"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#starRating -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#starRating">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Hotel"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#ticketPriceEGP -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#ticketPriceEGP">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#tourDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#tourDate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#tourPriceEGP -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#tourPriceEGP">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#AlexandrianLandmark -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#AlexandrianLandmark">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#locatedIn"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Alexandria_Gov"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#CheapTour -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#CheapTour">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#tourPriceEGP"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1500.0</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Citadel -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Citadel">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#HistoricLandmark"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#City -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#City">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Place"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Governorate -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Governorate">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Place"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#HistoricLandmark -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#HistoricLandmark">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Hotel -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Hotel">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Place"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Place"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#isInCity"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#City"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Library -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Library">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#ModernLandmark"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#LuxuryHotel -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#LuxuryHotel">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Hotel"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#starRating"/>
+                        <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</owl:hasValue>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Hotel"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#ModernLandmark -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#ModernLandmark">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Museum -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Museum">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#ModernLandmark"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Person -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Person"/>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Place -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Place"/>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Pyramid -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Pyramid">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#HistoricLandmark"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Temple -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Temple">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#HistoricLandmark"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#operatedBy"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#TourOperator"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#visits"/>
+                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#TourGuide -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#TourGuide">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Person"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#TourOperator -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#TourOperator"/>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Person"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Alex_Day_Tour -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Alex_Day_Tour">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour"/>
+        <guidedBy rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Guide_Mona"/>
+        <operatedBy rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Delta_Travel"/>
+        <visits rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Bibliotheca_Alexandrina"/>
+        <visits rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Qaitbay_Citadel"/>
+        <durationHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</durationHours>
+        <tourDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-15T09:00:00</tourDate>
+        <tourPriceEGP rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1200.0</tourPriceEGP>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Alexandria_City -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Alexandria_City">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#City"/>
+        <isInGovernorate rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Alexandria_Gov"/>
+        <population rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5200000</population>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Alexandria_Gov -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Alexandria_Gov">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Governorate"/>
+        <areaKm2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2300.0</areaKm2>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Bibliotheca_Alexandrina -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Bibliotheca_Alexandrina">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Library"/>
+        <isInCity rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Alexandria_City"/>
+        <builtYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2002</builtYear>
+        <isUNESCOSite rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUNESCOSite>
+        <openingHour rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</openingHour>
+        <ticketPriceEGP rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">150.0</ticketPriceEGP>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Cairo_City -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Cairo_City">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#City"/>
+        <isInGovernorate rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Cairo_Gov"/>
+        <population rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000000</population>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Cairo_Gov -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Cairo_Gov">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Governorate"/>
+        <areaKm2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3085.0</areaKm2>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Cairo_Museums_Tour -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Cairo_Museums_Tour">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour"/>
+        <guidedBy rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Guide_Karim"/>
+        <operatedBy rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Delta_Travel"/>
+        <visits rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Egyptian_Museum"/>
+        <durationHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</durationHours>
+        <tourDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-22T10:00:00</tourDate>
+        <tourPriceEGP rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2200.0</tourPriceEGP>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Corniche_Hotel_Alex -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Corniche_Hotel_Alex">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Hotel"/>
+        <isInCity rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Alexandria_City"/>
+        <pricePerNightEGP rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2500.0</pricePerNightEGP>
+        <starRating rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</starRating>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Delta_Travel -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Delta_Travel">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#TourOperator"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Egyptian_Museum -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Egyptian_Museum">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Museum"/>
+        <isInCity rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Cairo_City"/>
+        <builtYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1902</builtYear>
+        <isUNESCOSite rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUNESCOSite>
+        <openingHour rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</openingHour>
+        <ticketPriceEGP rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">550.0</ticketPriceEGP>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Giza_City -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Giza_City">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#City"/>
+        <isInGovernorate rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Giza_Gov"/>
+        <population rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4400000</population>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Giza_Gov -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Giza_Gov">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Governorate"/>
+        <areaKm2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13184.0</areaKm2>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Giza_Pyramids_Tour -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Giza_Pyramids_Tour">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour"/>
+        <guidedBy rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Guide_Mona"/>
+        <operatedBy rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Nile_Tours_Co"/>
+        <visits rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Pyramids_of_Giza"/>
+        <durationHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</durationHours>
+        <tourDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-20T08:00:00</tourDate>
+        <tourPriceEGP rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1800.0</tourPriceEGP>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Grand_Egyptian_Museum -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Grand_Egyptian_Museum">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Museum"/>
+        <isInCity rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Giza_City"/>
+        <builtYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</builtYear>
+        <isUNESCOSite rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUNESCOSite>
+        <openingHour rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</openingHour>
+        <ticketPriceEGP rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1200.0</ticketPriceEGP>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Guide_Karim -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Guide_Karim">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#TourGuide"/>
+        <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">36</age>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Guide_Mona -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Guide_Mona">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#TourGuide"/>
+        <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</age>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Karnak_Temple -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Karnak_Temple">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Temple"/>
+        <isInCity rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_City"/>
+        <nearTo rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_Temple"/>
+        <builtYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-2000</builtYear>
+        <isUNESCOSite rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isUNESCOSite>
+        <openingHour rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</openingHour>
+        <ticketPriceEGP rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">600.0</ticketPriceEGP>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_City -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_City">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#City"/>
+        <isInGovernorate rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_Gov"/>
+        <population rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500000</population>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_Gov -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_Gov">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Governorate"/>
+        <areaKm2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2410.0</areaKm2>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_Temple -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_Temple">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Temple"/>
+        <isInCity rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_City"/>
+        <builtYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-1400</builtYear>
+        <isUNESCOSite rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isUNESCOSite>
+        <openingHour rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</openingHour>
+        <ticketPriceEGP rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</ticketPriceEGP>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_Temples_Tour -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_Temples_Tour">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour"/>
+        <guidedBy rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Guide_Karim"/>
+        <operatedBy rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Nile_Tours_Co"/>
+        <visits rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Karnak_Temple"/>
+        <visits rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_Temple"/>
+        <durationHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</durationHours>
+        <tourDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-18T07:00:00</tourDate>
+        <tourPriceEGP rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1400.0</tourPriceEGP>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Nile_Tours_Co -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Nile_Tours_Co">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#TourOperator"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Nile_View_Hotel_Luxor -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Nile_View_Hotel_Luxor">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Hotel"/>
+        <isInCity rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_City"/>
+        <pricePerNightEGP rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3500.0</pricePerNightEGP>
+        <starRating rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</starRating>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Pyramids_View_Hotel -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Pyramids_View_Hotel">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Hotel"/>
+        <isInCity rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Giza_City"/>
+        <pricePerNightEGP rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4500.0</pricePerNightEGP>
+        <starRating rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</starRating>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Pyramids_of_Giza -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Pyramids_of_Giza">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Pyramid"/>
+        <isInCity rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Giza_City"/>
+        <nearTo rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Grand_Egyptian_Museum"/>
+        <builtYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-2560</builtYear>
+        <isUNESCOSite rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isUNESCOSite>
+        <openingHour rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</openingHour>
+        <ticketPriceEGP rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">700.0</ticketPriceEGP>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Qaitbay_Citadel -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Qaitbay_Citadel">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Citadel"/>
+        <isInCity rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Alexandria_City"/>
+        <nearTo rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Bibliotheca_Alexandrina"/>
+        <builtYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1477</builtYear>
+        <isUNESCOSite rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUNESCOSite>
+        <openingHour rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</openingHour>
+        <ticketPriceEGP rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">200.0</ticketPriceEGP>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist_John -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist_John">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist"/>
+        <booksTour rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Alex_Day_Tour"/>
+        <staysAt rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Corniche_Hotel_Alex"/>
+        <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">34</age>
+        <nationality>UK</nationality>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist_Kenji -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist_Kenji">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist"/>
+        <booksTour rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Giza_Pyramids_Tour"/>
+        <staysAt rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Pyramids_View_Hotel"/>
+        <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">41</age>
+        <nationality>Japan</nationality>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist_Maria -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist_Maria">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist"/>
+        <booksTour rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_Temples_Tour"/>
+        <staysAt rdf:resource="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Nile_View_Hotel_Luxor"/>
+        <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">28</age>
+        <nationality>Spain</nationality>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#City"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Governorate"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Hotel"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Landmark"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Person"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Place"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tour"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#TourOperator"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Alex_Day_Tour"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Alexandria_City"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Alexandria_Gov"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Bibliotheca_Alexandrina"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Cairo_City"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Cairo_Gov"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Cairo_Museums_Tour"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Corniche_Hotel_Alex"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Delta_Travel"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Egyptian_Museum"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Giza_City"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Giza_Gov"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Giza_Pyramids_Tour"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Grand_Egyptian_Museum"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Guide_Karim"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Guide_Mona"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Karnak_Temple"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_City"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_Gov"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_Temple"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Luxor_Temples_Tour"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Nile_Tours_Co"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Nile_View_Hotel_Luxor"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Pyramids_View_Hotel"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Pyramids_of_Giza"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Qaitbay_Citadel"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist_John"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist_Kenji"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#Tourist_Maria"/>
+        </owl:distinctMembers>
+    </rdf:Description>
 </rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
