@@ -20,8 +20,6 @@
 
 **Knowledge Base Management — Final Project**
 
-Faculty of Computers and Information · Helwan National University
-
 </div>
 
 <br/>
