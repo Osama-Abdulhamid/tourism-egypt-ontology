@@ -376,7 +376,7 @@ tourism-egypt-ontology/
 |  **Ziad Amr** | Class hierarchy and disjointness |
 |  **Ahmed Ashraf** | Object properties and property characteristics |
 |  **Omar Mubarak** | Data properties and data values |
-|  **Omnia Ayman** | Individuals and assertions |
+|  **Omnya Ayman** | Individuals and assertions |
 |  **Ibrahim Galal** | SPARQL queries |
 |  **Nadia Salem** | Visualization (OntoGraf) and report |
 
