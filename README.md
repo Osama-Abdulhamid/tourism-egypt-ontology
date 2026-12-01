@@ -1,192 +1,295 @@
 
-
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B132B,50:1C3554,100:C5A55A&height=220&section=header&text=Tourism%20in%20Egypt%20Ontology&fontSize=38&fontColor=F4E7BD&fontAlignY=42&animation=fadeIn&desc=Exploring%20Egypt%20Through%20Semantic%20Knowledge&descSize=16&descAlignY=65" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B132B,50:1C3554,100:C5A55A&height=180&section=header" width="100%" />
+
+<img src="https://readme-typing-svg.demolab.com?font=Montserrat&weight=700&size=32&duration=3200&pause=1200&color=D6B96B&center=true&vCenter=true&width=950&height=85&lines=Tourism+in+Egypt+Ontology;Exploring+Egypt+Through+Semantic+Knowledge;Knowledge+Representation+%7C+OWL+2;Discover+Egypt+Through+Connected+Knowledge" alt="Tourism in Egypt Ontology" />
+
+<h3>Discover Egypt. Connect Knowledge. Infer Beyond the Facts.</h3>
 
 <p>
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=3000&pause=1000&color=8FB8D8&center=true&vCenter=true&width=650&lines=OWL+2+%7C+Semantic+Web+%7C+Knowledge+Representation;Built+with+Prot%C3%A9g%C3%A9+5.6.9+%7C+Reasoned+with+HermiT;Discovering+Egypt+Through+Ontology" alt="Project details" />
+An ontology-based knowledge representation of Egyptian tourism,
+connecting landmarks, cities, governorates, tours, hotels, and people.
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Project-18-C5A55A?style=flat-square" />
-  <img src="https://img.shields.io/badge/OWL-2-70C1C8?style=flat-square" />
-  <img src="https://img.shields.io/badge/Protégé-5.6.9-9B8BD5?style=flat-square" />
-  <img src="https://img.shields.io/badge/Reasoner-HermiT-8FB8D8?style=flat-square" />
-</p>
+<br/>
+
+<img src="https://img.shields.io/badge/PROJECT-18-C5A55A?style=for-the-badge&labelColor=0B132B" />
+<img src="https://img.shields.io/badge/OWL-2-70C1C8?style=for-the-badge&labelColor=0B132B" />
+<img src="https://img.shields.io/badge/Protégé-5.6.9-9B8BD5?style=for-the-badge&labelColor=0B132B" />
+<img src="https://img.shields.io/badge/Reasoner-HermiT-8FB8D8?style=for-the-badge&labelColor=0B132B" />
+
+<br/><br/>
 
 </div>
 
+---
+
+## Table of Contents
+
+- [About the Project](#about-the-project)
+- [Reasoning and Inferred Knowledge](#reasoning-and-inferred-knowledge)
+- [Ontology Overview](#ontology-overview)
+- [Competency Questions](#competency-questions)
+- [DL Queries](#dl-queries)
+- [SPARQL Queries](#sparql-queries)
+- [How to Open the Ontology](#how-to-open-the-ontology)
+- [Repository Structure](#repository-structure)
+- [Team Members](#team-members)
+- [Ontology IRI](#ontology-iri)
 
 ---
 
 ## About the Project
 
-An OWL 2 ontology of Egyptian tourism, built in **Protégé 5.6.9** and reasoned with **HermiT**. It describes landmarks, cities, governorates, tours, hotels and the people around them. The reasoner derives facts that nobody typed in, such as which governorate a landmark belongs to.
+**Tourism in Egypt Ontology** is an OWL 2 ontology developed using **Protégé 5.6.9** and validated with the **HermiT reasoner**.
 
-Final project for the **Knowledge Base Management** course, Faculty of Computers and Information, Helwan National University (Project 18).
+The ontology represents Egyptian tourism knowledge, including landmarks, cities, governorates, tours, hotels, tourists, guides, and tour operators.
 
-<br/>
+It connects tourism entities through semantic relationships and enables a reasoner to derive new facts that were not explicitly asserted.
+
+### Project Information
+
+| Item | Description |
+|---|---|
+| Project | Tourism in Egypt Ontology |
+| Project Number | 18 |
+| Course | Knowledge Base Management |
+| Institution | Faculty of Computers and Information, Helwan National University |
+| Ontology Language | OWL 2 |
+| Development Tool | Protégé 5.6.9 |
+| Reasoner | HermiT |
+
+---
+
+## Reasoning and Inferred Knowledge
+
+One of the main objectives of the ontology is to demonstrate how semantic reasoning can discover new relationships from existing facts and property characteristics.
+
+### Asserted Knowledge
+
+Only the following location facts are explicitly asserted:
+
+- Qaitbay Citadel is located in Alexandria City.
+- Alexandria City is located in Alexandria Governorate.
+
+### Inferred Knowledge
+
+After running the HermiT reasoner, the ontology derives the following:
+
+| Inference | Reasoning Mechanism |
+|---|---|
+| Qaitbay Citadel is located in Alexandria Governorate | Transitive `locatedIn` |
+| Bibliotheca Alexandrina is near Qaitbay Citadel | Symmetric `nearTo` |
+| Qaitbay Citadel is visited by Alex Day Tour | Inverse of `visits` |
+| Alex Day Tour is a CheapTour | Defined class based on tour price |
+| Luxor Temples Tour is a CheapTour | Defined class based on tour price |
+| Pyramids View Hotel is a LuxuryHotel | Defined class based on 5-star rating |
+| Nile View Hotel Luxor is a LuxuryHotel | Defined class based on 5-star rating |
+| Qaitbay Citadel is an AlexandrianLandmark | Location-based class definition |
+| Bibliotheca Alexandrina is an AlexandrianLandmark | Location-based class definition |
+
+### How Inference Works
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/GEOGRAPHY-Cities%20%26%20Governorates-75C9C8?style=flat-square&labelColor=101B32" />
-<img src="https://img.shields.io/badge/HERITAGE-Egyptian%20Landmarks-B99A52?style=flat-square&labelColor=101B32" />
-<img src="https://img.shields.io/badge/TOURISM-Tours%20%26%20Hotels-A78BFA?style=flat-square&labelColor=101B32" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1C3554,100:C5A55A&height=3" width="70%" />
 
 </div>
 
----
+```text
+Qaitbay Citadel
+      |
+      | locatedIn
+      v
+Alexandria City
+      |
+      | locatedIn
+      v
+Alexandria Governorate
 
-## What the Reasoner Infers
+        HermiT Reasoner
+               |
+               v
+Qaitbay Citadel locatedIn Alexandria Governorate
+```
 
-<sub>Turning explicit facts into new knowledge through logical reasoning</sub>
-
-Only two facts are asserted: *Qaitbay Citadel is in Alexandria City*, and *Alexandria City is in Alexandria Governorate*. HermiT works out the rest:
-
-<table>
-<tr>
-<th>Inferred fact</th>
-<th>Why</th>
-</tr>
-<tr>
-<td>Qaitbay Citadel <code>locatedIn</code> Alexandria_Gov</td>
-<td><code>locatedIn</code> is <b>Transitive</b></td>
-</tr>
-<tr>
-<td>Bibliotheca Alexandrina <code>nearTo</code> Qaitbay Citadel</td>
-<td><code>nearTo</code> is <b>Symmetric</b> (asserted in one direction only)</td>
-</tr>
-<tr>
-<td>Qaitbay Citadel <code>visitedBy</code> Alex_Day_Tour</td>
-<td><code>visitedBy</code> is the <b>inverse</b> of <code>visits</code></td>
-</tr>
-<tr>
-<td>Alex_Day_Tour and Luxor_Temples_Tour are <code>CheapTour</code></td>
-<td>Defined class: tour price &lt; 1500 EGP</td>
-</tr>
-<tr>
-<td>Pyramids_View_Hotel and Nile_View_Hotel_Luxor are <code>LuxuryHotel</code></td>
-<td>Defined class: 5-star hotels</td>
-</tr>
-<tr>
-<td>Qaitbay Citadel and Bibliotheca Alexandrina are <code>AlexandrianLandmark</code></td>
-<td>Defined class, reached through the transitive chain</td>
-</tr>
-</table>
+The reasoner uses the transitive characteristic of `locatedIn` to infer the connection between Qaitbay Citadel and Alexandria Governorate.
 
 ---
 
-## Ontology at a Glance
+## Ontology Overview
 
-<table>
-<tr>
-<th>Component</th>
-<th>Count</th>
-<th>Details</th>
-</tr>
-<tr>
-<td>Classes</td>
-<td><b>17 + 3 defined</b></td>
-<td><code>Place</code> → <code>Landmark</code> (Temple, Pyramid, Citadel, Museum, Library), <code>City</code>, <code>Governorate</code>, <code>Hotel</code>; <code>Person</code> → <code>Tourist</code>, <code>TourGuide</code>; <code>Tour</code>; <code>TourOperator</code></td>
-</tr>
-<tr>
-<td>Object properties</td>
-<td><b>10</b></td>
-<td><code>locatedIn</code> (Transitive), <code>isInCity</code> / <code>isInGovernorate</code> (Functional sub-properties), <code>nearTo</code> (Symmetric), <code>visits</code> ↔ <code>visitedBy</code> (inverse pair), <code>operatedBy</code>, <code>guidedBy</code>, <code>booksTour</code>, <code>staysAt</code></td>
-</tr>
-<tr>
-<td>Data properties</td>
-<td><b>13</b></td>
-<td><code>builtYear</code>, <code>ticketPriceEGP</code>, <code>isUNESCOSite</code>, <code>openingHour</code>, <code>population</code>, <code>areaKm2</code>, <code>tourPriceEGP</code>, <code>tourDate</code>, <code>durationHours</code>, <code>starRating</code>, <code>pricePerNightEGP</code>, <code>nationality</code>, <code>age</code></td>
-</tr>
-<tr>
-<td>Individuals</td>
-<td><b>29</b></td>
-<td>Landmarks, cities and governorates in Alexandria, Giza, Luxor and Cairo, plus tours, hotels, guides, operators and tourists</td>
-</tr>
-<tr>
-<td>Restrictions</td>
-<td><b>6</b></td>
-<td><code>Landmark ⊑ isInCity exactly 1 City</code>, <code>Tour ⊑ visits min 1 Landmark</code>, <code>Tour ⊑ operatedBy some TourOperator</code>, and 3 defined classes</td>
-</tr>
-</table>
+### 1. Classes
 
-<br/>
+The ontology contains **17 asserted classes and 3 defined classes**.
 
-> <img src="https://img.shields.io/badge/DESIGN%20NOTE-OWL%202%20DL-B99A52?style=flat-square&labelColor=101B32" />
->
-> A Transitive property cannot be Functional or used in cardinality restrictions (OWL 2 DL). So `isInCity` is a Functional sub-property of the Transitive `locatedIn`, and the reasoner still completes the chain.
+| Main Class | Subclasses / Related Classes |
+|---|---|
+| `Place` | `Landmark`, `City`, `Governorate`, `Hotel` |
+| `Landmark` | `Temple`, `Pyramid`, `Citadel`, `Museum`, `Library` |
+| `Person` | `Tourist`, `TourGuide` |
+| `Tour` | Tourism tours |
+| `TourOperator` | Tour operators |
+
+### Defined Classes
+
+| Defined Class | Definition |
+|---|---|
+| `CheapTour` | Tours with price less than 1500 EGP |
+| `LuxuryHotel` | Hotels with a 5-star rating |
+| `AlexandrianLandmark` | Landmarks located in Alexandria |
 
 ---
 
-## Questions the Ontology Answers
+### 2. Object Properties
 
-<table>
-<tr>
-<td width="45"><b>01</b></td>
-<td>Which landmarks are in a given governorate?</td>
-</tr>
-<tr>
-<td><b>02</b></td>
-<td>Which landmarks are in a given city?</td>
-</tr>
-<tr>
-<td><b>03</b></td>
-<td>Which tours cost less than 1500 EGP, cheapest first?</td>
-</tr>
-<tr>
-<td><b>04</b></td>
-<td>Which landmarks are near Qaitbay Citadel?</td>
-</tr>
-<tr>
-<td><b>05</b></td>
-<td>How many landmarks does each governorate have?</td>
-</tr>
-</table>
+The ontology contains **10 object properties**.
+
+| Property | Description | Characteristic |
+|---|---|---|
+| `locatedIn` | Connects a place to its location | Transitive |
+| `isInCity` | Connects a landmark to its city | Functional sub-property |
+| `isInGovernorate` | Connects a city to its governorate | Functional sub-property |
+| `nearTo` | Represents proximity between landmarks | Symmetric |
+| `visits` | Connects a tour to landmarks | Inverse property |
+| `visitedBy` | Connects landmarks to tours visiting them | Inverse of `visits` |
+| `operatedBy` | Connects a tour to its operator | — |
+| `guidedBy` | Connects a tour to its guide | — |
+| `booksTour` | Connects a tourist to a tour | — |
+| `staysAt` | Connects a tourist to a hotel | — |
 
 ---
 
-## DL Query Examples
+### 3. Data Properties
 
-<sub>Querying asserted and inferred knowledge</sub>
+The ontology contains **13 data properties**.
 
-### Asserted Fact
+| Data Property | Description |
+|---|---|
+| `builtYear` | Construction year |
+| `ticketPriceEGP` | Landmark ticket price in EGP |
+| `isUNESCOSite` | UNESCO site status |
+| `openingHour` | Opening time |
+| `population` | City population |
+| `areaKm2` | Area in square kilometers |
+| `tourPriceEGP` | Tour price in EGP |
+| `tourDate` | Tour date |
+| `durationHours` | Tour duration |
+| `starRating` | Hotel star rating |
+| `pricePerNightEGP` | Hotel price per night |
+| `nationality` | Person nationality |
+| `age` | Person age |
+
+---
+
+### 4. Individuals
+
+The ontology contains **29 individuals** representing entities from Egyptian tourism.
+
+They include:
+
+- Landmarks
+- Cities
+- Governorates
+- Tours
+- Hotels
+- Tourists
+- Tour guides
+- Tour operators
+
+The represented locations include Alexandria, Giza, Luxor, and Cairo.
+
+---
+
+### 5. Restrictions
+
+The ontology contains **6 restrictions**.
+
+| Restriction | Description |
+|---|---|
+| `Landmark ⊑ isInCity exactly 1 City` | Every landmark belongs to exactly one city |
+| `Tour ⊑ visits min 1 Landmark` | Every tour visits at least one landmark |
+| `Tour ⊑ operatedBy some TourOperator` | Every tour has a tour operator |
+| Defined Class 1 | `CheapTour` |
+| Defined Class 2 | `LuxuryHotel` |
+| Defined Class 3 | `AlexandrianLandmark` |
+
+### Design Note
+
+In OWL 2 DL, a transitive property cannot be functional or used in cardinality restrictions.
+
+To satisfy this constraint, `isInCity` is defined as a functional sub-property of the transitive `locatedIn` property. This allows the ontology to preserve the intended location hierarchy while supporting reasoning.
+
+---
+
+## Competency Questions
+
+The ontology is designed to answer the following questions:
+
+| # | Question |
+|---|---|
+| 1 | Which landmarks are located in a given governorate? |
+| 2 | Which landmarks are located in a given city? |
+| 3 | Which tours cost less than 1500 EGP, ordered from cheapest to most expensive? |
+| 4 | Which landmarks are near Qaitbay Citadel? |
+| 5 | How many landmarks exist in each governorate? |
+
+---
+
+## DL Queries
+
+The following DL Queries demonstrate both asserted and inferred knowledge.
+
+### Query 1 — Landmarks in Alexandria City
 
 ```text
 Landmark and isInCity value Alexandria_City
 ```
 
-### Inferred Through Transitivity
+**Expected type:** Asserted knowledge
+
+---
+
+### Query 2 — Landmarks in Alexandria Governorate
 
 ```text
 Landmark and locatedIn value Alexandria_Gov
 ```
 
-### Inferred Defined Class
+**Expected type:** Inferred knowledge through transitivity
+
+---
+
+### Query 3 — Cheap Tours
 
 ```text
 CheapTour
 ```
 
-### Inferred Through Symmetry
+**Expected type:** Inferred membership through the defined class condition.
+
+---
+
+### Query 4 — Landmarks Near Qaitbay Citadel
 
 ```text
 nearTo value Qaitbay_Citadel
 ```
 
+**Expected type:** Inferred knowledge through the symmetric property.
+
 ---
 
-## SPARQL Examples
+## SPARQL Queries
 
-<sub>Query · Filter · Aggregate · Analyze</sub>
+### 1. Tours Under 1500 EGP
 
-### Tours Under 1500 EGP — Cheapest First
+Returns tours costing less than 1500 EGP, sorted by ascending price.
 
 ```sparql
 PREFIX : <http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#>
 
-# Tours under 1500 EGP, cheapest first
 SELECT ?tour ?price
 WHERE {
   ?tour a :Tour ;
@@ -196,12 +299,15 @@ WHERE {
 ORDER BY ASC(?price)
 ```
 
-### Number of Landmarks per Governorate
+---
+
+### 2. Number of Landmarks per Governorate
+
+Counts the landmarks associated with each governorate and orders governorates by descending landmark count.
 
 ```sparql
 PREFIX : <http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt#>
 
-# Number of landmarks per governorate
 SELECT ?governorate (COUNT(?landmark) AS ?landmarks)
 WHERE {
   ?landmark :isInCity ?city .
@@ -214,69 +320,75 @@ ORDER BY DESC(?landmarks)
 
 ---
 
-## Built With
+## How to Open the Ontology
+
+### Requirements
+
+- [Protégé Desktop 5.6.9](https://protege.stanford.edu/software/)
+- `tourism.owl`
+
+### Steps
+
+1. Install Protégé Desktop.
+2. Open Protégé.
+3. Select **File → Open**.
+4. Load `tourism.owl`.
+5. Navigate to **Reasoner**.
+6. Select **HermiT**.
+7. Click **Start reasoner**.
+8. Switch the class hierarchy from **Asserted** to **Inferred** to explore the inferred knowledge.
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/OWL-2%20Ontology-75C9C8?style=for-the-badge&labelColor=101B32" />
-<img src="https://img.shields.io/badge/Prot%C3%A9g%C3%A9-5.6.9-A78BFA?style=for-the-badge&labelColor=101B32" />
-<img src="https://img.shields.io/badge/HermiT-Reasoner-69C6A5?style=for-the-badge&labelColor=101B32" />
-<img src="https://img.shields.io/badge/DL_Query-Reasoning-B99A52?style=for-the-badge&labelColor=101B32" />
-<img src="https://img.shields.io/badge/SPARQL-Queries-E6A56B?style=for-the-badge&labelColor=101B32" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1C3554,100:C5A55A&height=3" width="70%" />
 
 </div>
-
----
-
-## How to Open It
-
-1. Install [Protégé Desktop 5.6.9](https://protege.stanford.edu/software/).
-2. **File → Open** → `tourism.owl`.
-3. **Reasoner → HermiT**, then **Reasoner → Start reasoner**.
-4. Switch the class hierarchy from **Asserted** to **Inferred**. Inferred facts show with a yellow background.
-
----
 
 ## Repository Structure
 
 ```text
-tourism.owl      the ontology (RDF/XML)
-screenshots/     evidence for every rubric item
-report/          project report (PDF)
+tourism-egypt-ontology/
+│
+├── tourism.owl
+│   └── Main ontology file (RDF/XML)
+│
+├── screenshots/
+│   └── Evidence for project rubric items
+│
+└── report/
+    └── Project report (PDF)
 ```
 
 ---
 
-## Team
+## Team Members
 
-| Member | Part |
-|:---|:---|
-| Osama Abdulhamid (Team Leader) | Restrictions, defined classes, reasoner and DL Query |
+| Team Member | Contribution |
+|---|---|
+| Osama Abdulhamid | Team Leader — Restrictions, defined classes, reasoner and DL Query |
 | Ziad Amr | Class hierarchy and disjointness |
 | Ahmed Ashraf | Object properties and property characteristics |
 | Omar Mubarak | Data properties and data values |
-| Omnya Ayman | Individuals and assertions |
+| Omnia Ayman | Individuals and assertions |
 | Ibrahim Galal | SPARQL queries |
 | Nadia Salem | Visualization (OntoGraf) and report |
 
 ---
 
+## Ontology IRI
+
+```text
+http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt
+```
+
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=130&color=0:101B32,50:1C3554,100:B99A52&section=footer" width="100%" />
-
-### Discover Egypt. Connect Knowledge. Infer Beyond the Facts.
-
 <br/>
 
-<img src="https://img.shields.io/badge/Knowledge%20Base%20Management-Final%20Project-B99A52?style=for-the-badge&labelColor=101B32" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B132B,50:1C3554,100:C5A55A&height=130&section=footer" width="100%" />
 
-<br/><br/>
+**Tourism in Egypt Ontology**
 
-**Ontology IRI**
-
-`http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt`
-
-<br/>
+<sub>Knowledge • Semantics • Discovery</sub>
 
 </div>
