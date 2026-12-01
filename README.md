@@ -1,28 +1,22 @@
 
+
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=180&color=0:101B32,50:1C3554,100:B99A52&section=header" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B132B,50:1C3554,100:C5A55A&height=220&section=header&text=Tourism%20in%20Egypt%20Ontology&fontSize=38&fontColor=F4E7BD&fontAlignY=42&animation=fadeIn&desc=Exploring%20Egypt%20Through%20Semantic%20Knowledge&descSize=16&descAlignY=65" width="100%" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Montserrat&weight=700&size=32&duration=2500&pause=800&color=D6B96B&center=true&vCenter=true&width=900&height=65&lines=Tourism+in+Egypt+Ontology;Discover+Egypt+Through+Knowledge;Semantic+Web+%7C+OWL+2+%7C+Prot%C3%A9g%C3%A9" alt="Tourism in Egypt Ontology" />
+<p>
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=3000&pause=1000&color=8FB8D8&center=true&vCenter=true&width=650&lines=OWL+2+%7C+Semantic+Web+%7C+Knowledge+Representation;Built+with+Prot%C3%A9g%C3%A9+5.6.9+%7C+Reasoned+with+HermiT;Discovering+Egypt+Through+Ontology" alt="Project details" />
+</p>
 
-<br/>
-
-<sub>KNOWLEDGE · SEMANTICS · DISCOVERY</sub>
-
-<br/><br/>
-
-<img src="https://img.shields.io/badge/PROJECT-18-B99A52?style=flat-square&labelColor=101B32" />
-<img src="https://img.shields.io/badge/OWL-2-75C9C8?style=flat-square&labelColor=101B32" />
-<img src="https://img.shields.io/badge/Prot%C3%A9g%C3%A9-5.6.9-A78BFA?style=flat-square&labelColor=101B32" />
-<img src="https://img.shields.io/badge/Reasoner-HermiT-69C6A5?style=flat-square&labelColor=101B32" />
-
-<br/><br/>
-
-### Exploring Egyptian Tourism Through Semantic Knowledge
-
-**Knowledge Base Management — Final Project**
+<p>
+  <img src="https://img.shields.io/badge/Project-18-C5A55A?style=flat-square" />
+  <img src="https://img.shields.io/badge/OWL-2-70C1C8?style=flat-square" />
+  <img src="https://img.shields.io/badge/Protégé-5.6.9-9B8BD5?style=flat-square" />
+  <img src="https://img.shields.io/badge/Reasoner-HermiT-8FB8D8?style=flat-square" />
+</p>
 
 </div>
+
 
 ---
 
