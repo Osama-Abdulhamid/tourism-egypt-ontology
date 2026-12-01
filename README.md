@@ -308,31 +308,31 @@ report/          project report (PDF)
 <th>Part</th>
 </tr>
 <tr>
-<td>🥇 Osama Abdulhamid (Team Leader)</td>
+<td> Osama Abdulhamid (Team Leader)</td>
 <td>Restrictions, defined classes, reasoner and DL Query</td>
 </tr>
 <tr>
-<td>🧩 Ziad Amr</td>
+<td> Ziad Amr</td>
 <td>Class hierarchy and disjointness</td>
 </tr>
 <tr>
-<td>🔗 Ahmed Ashraf</td>
+<td> Ahmed Ashraf</td>
 <td>Object properties and property characteristics</td>
 </tr>
 <tr>
-<td>📝 Omar Mubarak</td>
+<td> Omar Mubarak</td>
 <td>Data properties and data values</td>
 </tr>
 <tr>
-<td>👩‍💻 Omnia Ayman</td>
+<td> Omnya Ayman</td>
 <td>Individuals and assertions</td>
 </tr>
 <tr>
-<td>🔍 Ibrahim Galal</td>
+<td> Ibrahim Galal</td>
 <td>SPARQL queries</td>
 </tr>
 <tr>
-<td>📊 Nadia Salem</td>
+<td> Nadia Salem</td>
 <td>Visualization (OntoGraf) and report</td>
 </tr>
 </table>
