@@ -30,7 +30,7 @@ Faculty of Computers and Information · Helwan National University
 
 <div align="center">
 
-# 🌍 About the Project
+#  About the Project
 
 </div>
 
