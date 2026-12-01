@@ -381,14 +381,3 @@ tourism-egypt-ontology/
 http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt
 ```
 
-<div align="center">
-
-<br/>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B132B,50:1C3554,100:C5A55A&height=130&section=footer" width="100%" />
-
-**Tourism in Egypt Ontology**
-
-<sub>Knowledge • Semantics • Discovery</sub>
-
-</div>
