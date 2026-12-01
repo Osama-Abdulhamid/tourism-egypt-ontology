@@ -343,9 +343,6 @@ report/          project report (PDF)
 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=140&color=0:0B132B,50:1C2541,100:C9A227&section=footer" width="100%" />
 
-### 🏺 Discover Egypt · Connect Knowledge · Infer Beyond the Facts
-
-<img src="https://img.shields.io/badge/Knowledge%20Base%20Management-Final%20Project-D6B45D?style=for-the-badge&labelColor=0B132B" />
 
 <br/><br/>
 
@@ -354,9 +351,5 @@ report/          project report (PDF)
 `http://www.semanticweb.org/kbm-team/ontologies/tourism-egypt`
 
 <br/>
-
-⭐ **Tourism in Egypt Ontology — Project 18** ⭐
-
-🇪🇬 &nbsp; 🏛️ &nbsp; 🌍 &nbsp; 🧠
 
 </div>
