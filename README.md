@@ -339,12 +339,7 @@ report/          project report (PDF)
 
 ---
 
-<div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=140&color=0:0B132B,50:1C2541,100:C9A227&section=footer" width="100%" />
-
-
-<br/><br/>
 
 **Ontology IRI**
 
